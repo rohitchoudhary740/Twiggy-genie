@@ -418,7 +418,7 @@ export class OrderService {
       });
 
       return order;
-    });
+    }, { timeout: 15000 });
 
     return toOrderDto(createdOrder);
   }
