@@ -1,5 +1,7 @@
 # Twiggy Genie — AI-Powered Conversational Food Ordering
 
+**[Live demo — Open Twiggy Genie](https://twiggy-genie-iota-cyan.vercel.app)**
+
 > Your cravings. Your rules.
 
 **India AI Open Hackathon 2026 — Round 2 | AI Engineer (Build)**
