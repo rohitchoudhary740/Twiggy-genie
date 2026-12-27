@@ -1,0 +1,22 @@
+{
+  "name": "@twiggy/agent",
+  "version": "0.3.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@twiggy/shared": "*"
+  }
+}

@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: twiggy-genie-api
+    env: node
+    plan: free
+    buildCommand: npm install && npm run prisma:generate && npm run build --workspace=@twiggy/shared && npm run build --workspace=@twiggy/safety && npm run build --workspace=@twiggy/commerce && npm run build --workspace=@twiggy/mcp && npm run build --workspace=@twiggy/agent && npm run build --workspace=@twiggy/server
+    startCommand: npm run start --workspace=@twiggy/server
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_TTS_VOICE
+        value: Kore
+      - key: FRONTEND_URL
+        sync: false
+      - key: DELIVERY_SPEED_KMPH
+        value: "20"
+      - key: CONFIRMATION_TTL_SECONDS
+        value: "300"

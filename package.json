@@ -1,0 +1,52 @@
+{
+  "name": "twiggy-genie",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Twiggy Genie - Conversational Food Ordering Platform (India AI Open Round 2)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c orange,cyan \"npm run dev --workspace=@twiggy/server\" \"npm run dev --workspace=@twiggy/web\"",
+    "build": "npm run prisma:generate && npm run build --workspace=@twiggy/shared && npm run build --workspace=@twiggy/safety && npm run build --workspace=@twiggy/commerce && npm run build --workspace=@twiggy/mcp && npm run build --workspace=@twiggy/agent && npm run build --workspace=@twiggy/server && npm run build --workspace=@twiggy/web",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "typecheck": "npm run typecheck --workspace=@twiggy/shared && npm run typecheck --workspace=@twiggy/safety && npm run typecheck --workspace=@twiggy/commerce && npm run typecheck --workspace=@twiggy/mcp && npm run typecheck --workspace=@twiggy/agent && npm run typecheck --workspace=@twiggy/server && npm run typecheck --workspace=@twiggy/web",
+    "test": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration/api.integration.test.ts",
+    "test:mcp": "vitest run tests/integration/mcp.integration.test.ts",
+    "test:agent": "vitest run tests/unit/agent.test.ts",
+    "test:all": "vitest run",
+    "prisma:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:push": "prisma db push",
+    "db:seed": "tsx prisma/seed.ts",
+    "data:validate": "tsx evals/validate-data.ts",
+    "eval": "tsx evals/runner.ts --official",
+    "eval:smoke": "tsx evals/runner.ts --smoke",
+    "eval:official": "tsx evals/runner.ts --official",
+    "eval:guardrails": "tsx evals/runner.ts --guardrails",
+    "eval:report": "tsx evals/runner.ts --report",
+    "verify:mcp": "tsx scripts/verify-mcp.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.19.0",
+    "@types/node": "^22.10.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.19.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2",
+    "prisma": "^6.2.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.21.0",
+    "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.2.1",
+    "dotenv": "^16.4.7",
+    "zod": "^3.24.1"
+  }
+}

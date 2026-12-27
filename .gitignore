@@ -1,0 +1,48 @@
+# Dependencies & builds
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment variables (preserve .env.example)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Credentials & private keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*service-account*.json
+*credentials*.json
+*secrets*.json
+.npmrc
+
+# Temporary recordings & media dumps
+*.wav
+*.mp3
+*.m4a
+*.webm
+*.ogg
+*.tmp
+
+# Sensitive / temporary test artifacts
+playwright-report/
+test-results/
+evals/results/checkpoints/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
